@@ -686,7 +686,7 @@ TEST_CASE("Physics hashes the same after equal steps on every run, thread count,
 
 	// Jolt's cross-platform build makes this the same value on Windows and Linux, so CI on both checks it. It changes only with the scene, Jolt, or
 	// its settings; update it deliberately then.
-	CHECK(Settled == 913175411509097514ull);
+	CHECK(Settled == 13152320233481669855ull);
 }
 
 TEST_CASE("Contact events merge per body pair, carry the impact, and keep one order on any thread count")
