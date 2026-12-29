@@ -563,7 +563,7 @@ public:
 		const std::span<const nvrhi::VertexAttributeDesc> SelectedAttributes = bColored ? std::span<const nvrhi::VertexAttributeDesc>(ColoredAttributes) : bShadow             ? std::span<const nvrhi::VertexAttributeDesc>(ShadowAttributes).first(Descriptor.bInstanced ? 6 : 2)
 		                                                                                                                                               : Descriptor.bInstanced ? std::span<const nvrhi::VertexAttributeDesc>(InstancedAttributes).first(Descriptor.bInstanceMotion ? 16 : 12)
 		                                                                                                                                                                       : std::span<const nvrhi::VertexAttributeDesc>(Attributes);
-		const auto InputLayout = Device->createInputLayout(SelectedAttributes.data(), static_cast<std::uint32_t>(SelectedAttributes.size()), Vertex);
+		const auto InputLayout = Device->createInputLayout(SelectedAttributes.data(), static_cast<std::uint32_t>(SelectedAttributes.size()));
 		auto Pipeline = std::make_shared<FPipeline>();
 		Pipeline->Name = Descriptor.Name;
 		Pipeline->Owner = Owner;

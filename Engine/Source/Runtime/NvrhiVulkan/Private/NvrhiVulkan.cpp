@@ -1181,7 +1181,7 @@ public:
 		    nvrhi::VertexAttributeDesc().setName("COLOR").setFormat(nvrhi::Format::RGBA8_UNORM).setOffset(offsetof(ImDrawVert, col)).setElementStride(sizeof(ImDrawVert)),
 		};
 
-		ToolUIInputLayout = NvrhiDevice->createInputLayout(VertexAttributes.data(), static_cast<std::uint32_t>(VertexAttributes.size()), ToolUIVertexShader);
+		ToolUIInputLayout = NvrhiDevice->createInputLayout(VertexAttributes.data(), static_cast<std::uint32_t>(VertexAttributes.size()));
 
 		nvrhi::BindingLayoutDesc BindingLayoutDescriptor;
 		BindingLayoutDescriptor.visibility = nvrhi::ShaderType::AllGraphics;
