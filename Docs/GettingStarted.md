@@ -8,7 +8,7 @@ Successful pushes to `main` and manual CI runs on `main` upload experimental Win
 
 Unzip the downloaded artifact, then extract its inner Windows `.zip` or Linux `.tar.gz` into a writable directory. Keep the complete folder structure. Launch `Binaries/windows/x86_64/Shipping/Herta.exe` or `Binaries/linux/x86_64/Shipping/Herta` inside the extracted package.
 
-A Vulkan-capable GPU, driver, and system Vulkan loader are required. Windows Shipping statically links the CRT, so no separate MSVC runtime DLLs are needed. Linux builds target Ubuntu 24.04 with the GCC 14 libstdc++ runtime and X11/Wayland libraries; older distributions may not be compatible. Neither Git, Visual Studio, the Vulkan SDK, nor Setup is required to run the package. Blender remains optional for `.blend` import.
+A Vulkan-capable GPU, driver, and system Vulkan loader are required. Windows Shipping statically links the CRT, so no separate MSVC runtime DLLs are needed. Linux packages need libstdc++ from GCC 14 or newer, OpenSSL 3, and the X11/Wayland libraries, which an up-to-date Arch Linux desktop provides; [Linux](#linux) lists the packages, including the Vulkan driver. Neither Git, Visual Studio, the Vulkan SDK, nor Setup is required to run the package. Blender remains optional for `.blend` import.
 
 These are experimental editor builds, not releases. To build the standalone game, see [Game runtime](Game.md). Save level edits with Ctrl+S; changes are not saved automatically on exit.
 
@@ -81,18 +81,15 @@ The script regenerates projects, builds the solution with ClangCL and MSVC at th
 
 Setup validates Git, Make, `sha256sum`, `tar`, curl or wget, Linux X11 and Wayland development packages, OpenSSL's `libcrypto` development package, and a C++23 compiler and standard library providing `<expected>` and `<print>`. GCC 14 or newer is required when using libstdc++.
 
-On Ubuntu 24.04, install the required compiler and window-system packages with:
+On Arch Linux and derivatives such as CachyOS, install the compiler, window-system, and Vulkan packages with:
 
 ```bash
-sudo apt-get update
-sudo apt-get install -y git make coreutils tar curl gcc-14 g++-14 pkg-config xorg-dev libwayland-dev libwayland-bin libxkbcommon-dev libssl-dev libvulkan1 mesa-vulkan-drivers vulkan-validationlayers
+sudo pacman -Syu --needed git make gcc coreutils tar curl pkgconf libx11 libxrandr libxinerama libxcursor libxi wayland libxkbcommon openssl vulkan-icd-loader vulkan-validation-layers
 ```
 
-On Ubuntu 24.04, select GCC 14 before running Setup and generating projects:
+Install the Vulkan driver for your GPU if it is missing: `nvidia-utils` for NVIDIA, `vulkan-radeon` for AMD, or `vulkan-intel` for Intel.
 
-```bash
-export CC=gcc-14 CXX=g++-14
-```
+Then set up, build, test, and run from the repository root:
 
 ```bash
 ./Setup.sh

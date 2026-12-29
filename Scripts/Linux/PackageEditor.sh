@@ -152,7 +152,7 @@ Extract the complete archive into a writable directory.
 Run ${binary_directory}/Herta.
 Press Alt+P in the viewport to play the level. Save level edits with Ctrl+S.
 A Vulkan-capable GPU, driver, and system Vulkan loader are required.
-Linux builds target Ubuntu 24.04 with the GCC 14 libstdc++ runtime and X11/Wayland libraries.
+OpenSSL 3, the X11/Wayland libraries, and a libstdc++ at least as new as the compiler that built this package are required.
 Blender is optional and only required to import .blend files.
 
 Herta is licensed under MIT. See LICENSE and ThirdPartyLicenses.
