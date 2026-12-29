@@ -63,19 +63,31 @@ inline constexpr const char* NestedProcessDirectory = "HERTA_PROCESS_TEST_DIRECT
 	std::string Status;
 	std::getline(Stream, Status);
 	const std::size_t NameEnd = Status.rfind(')');
-	return NameEnd != std::string::npos && NameEnd + 2 < Status.size() && Status[NameEnd + 2] != 'Z';
+	if (NameEnd == std::string::npos || NameEnd + 2 >= Status.size())
+	{
+		return false;
+	}
+
+	// A reaped zombie briefly reads as X (dead) before its /proc entry disappears.
+	const char State = Status[NameEnd + 2];
+	return State != 'Z' && State != 'X';
 }
 
 [[nodiscard]] bool WaitForProcessExit(const pid_t Process)
 {
 	const auto Deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
 
-	while (IsProcessRunning(Process) && std::chrono::steady_clock::now() < Deadline)
+	while (IsProcessRunning(Process))
 	{
+		if (std::chrono::steady_clock::now() >= Deadline)
+		{
+			return false;
+		}
+
 		std::this_thread::sleep_for(std::chrono::milliseconds(10));
 	}
 
-	return !IsProcessRunning(Process);
+	return true;
 }
 
 class FNestedProcessFiles final
