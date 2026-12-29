@@ -46,7 +46,7 @@ function HertaNVRHI()
     project "NVRHI"
         kind "StaticLib"
         language "C++"
-        cppdialect "C++23"
+        cppdialect(HertaCppDialect)
         location(path.join(ProjectFilesRoot, "NVRHI"))
         targetdir(path.join(RepositoryRoot, "Binaries/%{cfg.system}/%{cfg.architecture}/%{cfg.buildcfg}" .. HertaToolsetSuffix))
         objdir(path.join(RepositoryRoot, "Intermediate/Build/%{cfg.system}/%{cfg.architecture}/%{cfg.buildcfg}" .. HertaToolsetSuffix .. "/%{prj.name}"))
@@ -82,7 +82,7 @@ function HertaNVRHI()
     project "NVRHIVulkanBackend"
         kind "StaticLib"
         language "C++"
-        cppdialect "C++23"
+        cppdialect(HertaCppDialect)
         location(path.join(ProjectFilesRoot, "NVRHIVulkanBackend"))
         targetdir(path.join(RepositoryRoot, "Binaries/%{cfg.system}/%{cfg.architecture}/%{cfg.buildcfg}" .. HertaToolsetSuffix))
         objdir(path.join(RepositoryRoot, "Intermediate/Build/%{cfg.system}/%{cfg.architecture}/%{cfg.buildcfg}" .. HertaToolsetSuffix .. "/%{prj.name}"))

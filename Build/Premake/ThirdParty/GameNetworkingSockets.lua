@@ -101,7 +101,7 @@ function HertaGameNetworkingSockets()
 
         filter "system:windows"
             -- It times its socket thread with winmm, which the lean Windows headers leave out.
-            undefines { "WIN32_LEAN_AND_MEAN" }
+            removedefines { "WIN32_LEAN_AND_MEAN" }
             defines { "_CRT_SECURE_NO_WARNINGS", "_CRT_NONSTDC_NO_WARNINGS", "_WINDOWS", "VALVE_CRYPTO_BCRYPT", "VALVE_CRYPTO_25519_DONNA", "ED25519_HASH_BCRYPT" }
             files {
                 path.join(Root, "common/crypto_bcrypt.cpp"),

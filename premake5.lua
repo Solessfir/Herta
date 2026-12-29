@@ -60,6 +60,9 @@ newoption {
 -- Separate folders let compiler verification switch between MSVC and ClangCL without rebuilding either one from scratch.
 HertaToolsetSuffix = (os.target() == "windows" and _OPTIONS["clangcl"]) and "-ClangCL" or ""
 
+-- Visual Studio passes /std:c++23 for C++23, which clang-cl ignores with a warning and then compiles as C++14.
+HertaCppDialect = HertaToolsetSuffix ~= "" and "C++latest" or "C++23"
+
 local Action = _ACTION or "NoAction"
 local WorkspaceLocation = path.join(RepositoryRoot, "Intermediate/ProjectFiles", Action .. HertaToolsetSuffix)
 
@@ -111,8 +114,13 @@ workspace "Herta"
     startproject "Herta"
 
     language "C++"
-    cppdialect "C++23"
+    cppdialect(HertaCppDialect)
     staticruntime "Off"
+
+    -- Premake defaults external headers to warning level 3, which reports third-party warnings that /warnaserror turns into errors.
+    if os.target() == "windows" then
+        externalwarnings "Off"
+    end
 
     multiprocessorcompile "On"
 
