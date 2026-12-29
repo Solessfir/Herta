@@ -35,10 +35,7 @@ function HertaJolt()
         filter {}
 
         filter "configurations:Debug or Debug-ASan"
-            defines { "JPH_ENABLE_ASSERTS" }
-
-        filter "configurations:Development or Shipping"
-            defines { "JPH_NO_DEBUG" }
+            defines { "JPH_DEBUG", "JPH_ENABLE_ASSERTS" }
 
         filter {}
 end

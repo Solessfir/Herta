@@ -288,6 +288,7 @@ public:
 
 	int GetMaxConcurrency() const override;
 	JPH::JobHandle CreateJob(const char* Name, JPH::ColorArg Color, const JobFunction& Function, JPH::uint32 Dependencies = 0) override;
+	void CreateJobs(const char* Name, JPH::ColorArg Color, const JobFunction& Function, JPH::JobHandle* OutJobs, JPH::uint32 Count, JPH::uint32 Dependencies = 0) override;
 	// Waits for the tasks a step submitted, so none outlives the step that queued it.
 	void DrainSubmitted();
 
@@ -342,6 +343,14 @@ JPH::JobHandle FTaskJobSystem::CreateJob(const char* const Name, const JPH::Colo
 	}
 
 	return Handle;
+}
+
+void FTaskJobSystem::CreateJobs(const char* const Name, const JPH::ColorArg Color, const JobFunction& Function, JPH::JobHandle* const OutJobs, const JPH::uint32 Count, const JPH::uint32 Dependencies)
+{
+	for (JPH::uint32 Index = 0; Index < Count; ++Index)
+	{
+		OutJobs[Index] = CreateJob(Name, Color, Function, Dependencies);
+	}
 }
 
 void FTaskJobSystem::QueueJob(Job* const InJob)
