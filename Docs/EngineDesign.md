@@ -161,14 +161,13 @@ The planned repository layout is:
 ```text
 Herta/
 |-- .github/
-|   |-- workflows/
-|   |   |-- ci.yml
-|   |   |-- codeql.yml
-|   |   |-- dependency-review.yml
-|   |   |-- nightly.yml
-|   |   |-- quality.yml
-|   |   `-- release.yml
-|   `-- dependabot.yml
+|   `-- workflows/
+|       |-- ci.yml
+|       |-- codeql.yml
+|       |-- dependency-review.yml
+|       |-- nightly.yml
+|       |-- quality.yml
+|       `-- release.yml
 |-- Build/
 |   `-- Premake/
 |       |-- Modules.lua
@@ -1346,7 +1345,7 @@ The CodeQL analysis job grants `actions: read`, `contents: read`, `packages: rea
 Security rules:
 
 - Pin every third-party action to a full 40-character commit SHA, with its release tag in a comment for readability.
-- Configure Dependabot for `github-actions` and `gitsubmodule` ecosystems to propose reviewed updates. Group the components of one action into a single pull request, and exclude submodules intentionally pinned to a release or non-default branch from automatic revision changes.
+- Update action and submodule pins by hand in reviewed changes. No bot proposes dependency updates.
 - Set `persist-credentials: false` on checkout unless a job has a documented need to push.
 - Allow GitHub-owned actions plus an explicit audited third-party allowlist.
 - Never interpolate branch names, commit messages, issue text, or pull-request titles directly into a shell program. Pass untrusted values through environment variables or action inputs.
@@ -1354,7 +1353,7 @@ Security rules:
 - Keep publishing permissions in a protected GitHub environment.
 - Use GitHub-hosted ephemeral runners for untrusted changes. Never execute fork pull requests on persistent self-hosted or GPU runners.
 
-GitHub identifies a full commit SHA as the immutable action reference in its [secure-use guidance](https://docs.github.com/en/actions/reference/security/secure-use). Dependabot keeps those pins reviewable rather than replacing them with mutable tags.
+GitHub identifies a full commit SHA as the immutable action reference in its [secure-use guidance](https://docs.github.com/en/actions/reference/security/secure-use).
 
 ### 9.8 Fork pull requests
 
@@ -1366,7 +1365,7 @@ Require maintainer approval before the first workflow run from a new external co
 
 ### 9.9 Dependency and source security
 
-Enable GitHub's dependency graph, Dependabot alerts, security updates, secret scanning, and push protection where the repository plan permits them. Make Dependency Review required and fail newly introduced vulnerabilities at an agreed severity. GitHub supports both [`github-actions` and `gitsubmodule` Dependabot ecosystems](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories).
+Enable GitHub's dependency graph, secret scanning, and push protection where the repository plan permits them. Make Dependency Review required and fail newly introduced vulnerabilities at an agreed severity.
 
 GitHub metadata does not replace Herta's dependency controls. `Dependencies.lock` records downloaded binary tools and SDKs. Source dependencies are pinned by submodule gitlinks or vendored `UPSTREAM.md` revisions, with licenses, Herta patches, owning modules, and update notes recorded beside the dependency policy. CI verifies the binary lock against downloaded SDK contents and verifies that submodules match their committed gitlinks.
 
@@ -1486,7 +1485,7 @@ A later feature can move forward when the reference game demonstrates a concrete
 - Add `Core`, `Math`, `Platform`, `HertaTests`, and doctest.
 - Add setup and project-generation scripts for Windows and Linux.
 - Add `Dependencies.lock`, its strict parsers and tests, project-local tool download support, formatting, warnings, Git attributes, and ignore rules.
-- Add the required Windows/Linux CI gate, quality checks, CodeQL, Dependabot, and the initial `main` ruleset.
+- Add the required Windows/Linux CI gate, quality checks, CodeQL, and the initial `main` ruleset.
 - Implement and test the fixed coordinate and math conventions.
 
 Exit condition: a fresh clone can run Setup, generate, build, and execute tests on Windows and Linux.
